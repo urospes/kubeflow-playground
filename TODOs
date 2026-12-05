@@ -1,0 +1,22 @@
+2) Export model metrics in training stage
+3) Switch from python components to conteinerized python components
+
+Nice to have:
+1) Add model details such as properties and metadata, to look nicer
+4) * Take a look at katib for hyperparameter tuning - WON'T DO
+1) dsl.Extractor component instead of extracting manually from minio
+2) Credentials for minio through ENV instead of hard-coding
+3) Try to set up one tensorboard (not for more than 1 day)
+4) Add nice docstrings to test if pipeline descriptions would be updated accordingly
+
+
+# PREDICTION CURL COMMAND
+curl -X POST \
+  -H "Host: maternity-data-model.kubeflow-user-example-com.svc.cluster.local" \
+  -H "Content-Type: application/json" \
+  http://localhost:8081/v1/models/maternity-data-model:predict \
+  -d '{
+    "features": [
+      {"Age": 25, "SystolicBP": 130, "DiastolicBP": 80, "BS": 15.0, "BodyTemp": 98.0, "HeartRate": 86}
+    ]
+  }'
