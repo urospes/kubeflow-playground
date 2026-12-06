@@ -24,7 +24,8 @@ replacements:
     select:
       group: kubeflow.org
       kind: Profile
-      name: $(profile-name)
+      # Name selector removed: kustomize >= 5.8 treats it as a regex, so the
+      # literal "$(profile-name)" never matched. This package has only one Profile.
       version: v1beta1
 - source:
     fieldPath: data.profile-name
@@ -37,5 +38,6 @@ replacements:
     select:
       group: kubeflow.org
       kind: Profile
-      name: $(profile-name)
+      # Name selector removed: kustomize >= 5.8 treats it as a regex, so the
+      # literal "$(profile-name)" never matched. This package has only one Profile.
       version: v1beta1
