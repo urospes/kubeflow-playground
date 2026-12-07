@@ -92,8 +92,6 @@ sleep 5
 
 # Model registry
 cd "$BASE_DIR"/manifests-model-registry/kustomize
-PROFILE_NAME=kubeflow-user-example-com
-for DIR in options/istio overlays/db ; do (cd $DIR; kustomize edit set namespace $PROFILE_NAME); done
 kubectl apply -k overlays/db
 kubectl apply -k options/istio
 kubectl apply -k options/ui/overlays/istio
