@@ -72,6 +72,7 @@ kubectl apply -f "$BASE_DIR"/poddefault-git-ssh-key.yaml
 
 # Deploy custom k8s resources g
 kubectl apply -f "$BASE_DIR"/namespaces/
+kubectl apply -f "$BASE_DIR"/secrets/
 kubectl apply -f "$BASE_DIR"/storage/
 kubectl apply -f "$BASE_DIR"/deployments/
 kubectl apply -f "$BASE_DIR"/services/

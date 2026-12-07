@@ -88,7 +88,7 @@ def serve_model(metadata: Dict, preprocessor: dsl.Input[dsl.Artifact]):
         onnx=V1beta1TritonSpec(
             storage_uri=model.uri,
         ),
-        service_account_name="kserve-minio-sa",
+        service_account_name="kserve-silo-sa",
     )
 
     isvc = V1beta1InferenceService(

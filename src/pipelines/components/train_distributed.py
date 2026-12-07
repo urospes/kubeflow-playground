@@ -168,7 +168,7 @@ def train(
                         s3_prefix=f"{metadata['model_name']}/nn-model",
                         access_key_id="minioadmin",
                         secret_access_key="minioadmin",
-                        endpoint_url="http://minio-access-service.minio.svc.cluster.local:9000",
+                        endpoint_url="http://silo-access-service.silo.svc.cluster.local:9000",
                     ),
                 )
 

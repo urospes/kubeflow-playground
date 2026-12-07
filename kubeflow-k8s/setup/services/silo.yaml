@@ -1,11 +1,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: minio-access-service
-  namespace: minio
+  name: silo-access-service
+  namespace: silo
 spec:
   selector:
-    app: minio
+    app: silo
   ports:
     - name: api
       port: 9000

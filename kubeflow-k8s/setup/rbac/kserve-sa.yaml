@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: kserve-minio-sa
+  name: kserve-silo-sa
   namespace: kubeflow-user-example-com
 secrets:
-  - name: model-registry-minio-secret
+  - name: model-registry-silo-secret

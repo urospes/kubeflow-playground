@@ -11,10 +11,10 @@ def extract_data(raw_dataset: dsl.Output[dsl.Dataset], file_name: str):
     import boto3
     from botocore.client import Config
 
-    MINIO_ENDPOINT = "http://minio-access-service.minio.svc.cluster.local:9000"
+    SILO_ENDPOINT = "http://silo-access-service.silo.svc.cluster.local:9000"
     s3 = boto3.client(
         "s3",
-        endpoint_url=MINIO_ENDPOINT,
+        endpoint_url=SILO_ENDPOINT,
         aws_access_key_id="minioadmin",
         aws_secret_access_key="minioadmin",
         config=Config(signature_version="s3v4"),
