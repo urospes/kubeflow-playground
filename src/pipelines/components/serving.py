@@ -105,6 +105,15 @@ def serve_model(metadata: Dict, preprocessor: dsl.Input[dsl.Artifact]):
     )
 
     kserve_client = KServeClient()
-    kserve_client.create(isvc)
+    # Newer kubernetes clients validate `body` as a plain dict, so serialize the
+    # KServe model (camelCase keys via attribute_map) instead of using kserve_client.create().
+    custom_api = kserve_client.api_instance
+    custom_api.create_namespaced_custom_object(
+        group=constants.KSERVE_GROUP,
+        version=constants.KSERVE_V1BETA1_VERSION,
+        namespace=namespace,
+        plural=constants.KSERVE_PLURAL_INFERENCESERVICE,
+        body=custom_api.api_client.sanitize_for_serialization(isvc),
+    )
 
     kserve_client.wait_isvc_ready(predictor_service_name, namespace=namespace)

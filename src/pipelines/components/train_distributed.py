@@ -260,7 +260,7 @@ def train(
             packages_to_install=[
                 "pandas==2.3.3",
                 "onnx",
-                "model-registry[s3]",
+                "model-registry[s3]==0.3.8",
                 "boto3",
             ],
         ),
