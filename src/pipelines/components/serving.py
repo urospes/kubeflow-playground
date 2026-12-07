@@ -105,15 +105,32 @@ def serve_model(metadata: Dict, preprocessor: dsl.Input[dsl.Artifact]):
     )
 
     kserve_client = KServeClient()
-    # Newer kubernetes clients validate `body` as a plain dict, so serialize the
-    # KServe model (camelCase keys via attribute_map) instead of using kserve_client.create().
     custom_api = kserve_client.api_instance
+
+    # kubernetes>=35 models are pydantic and `body` must be a plain dict. Its
+    # sanitize_for_serialization() falls back to to_dict() for the (old-style)
+    # KServe models, which yields snake_case keys (api_version, ...) that the API
+    # server rejects. Serialize KServe models via attribute_map (camelCase) and
+    # hand nested kubernetes models to the client's serializer.
+    def to_k8s_dict(obj):
+        if isinstance(obj, list):
+            return [to_k8s_dict(o) for o in obj]
+        if isinstance(obj, dict):
+            return {k: to_k8s_dict(v) for k, v in obj.items()}
+        if hasattr(obj, "openapi_types") and hasattr(obj, "attribute_map") and not hasattr(obj, "model_dump"):
+            return {
+                obj.attribute_map[attr]: to_k8s_dict(getattr(obj, attr))
+                for attr in obj.openapi_types
+                if getattr(obj, attr) is not None
+            }
+        return custom_api.api_client.sanitize_for_serialization(obj)
+
     custom_api.create_namespaced_custom_object(
         group=constants.KSERVE_GROUP,
         version=constants.KSERVE_V1BETA1_VERSION,
         namespace=namespace,
         plural=constants.KSERVE_PLURAL_INFERENCESERVICE,
-        body=custom_api.api_client.sanitize_for_serialization(isvc),
+        body=to_k8s_dict(isvc),
     )
 
     kserve_client.wait_isvc_ready(predictor_service_name, namespace=namespace)
